@@ -41,7 +41,7 @@ implementato.
 ### Fase 3 — Performance e UX (verificati, media)
 - [x] #6: già mitigato — i badge usano `/api/shell/summary` (COUNT dal DB) e la tabella vendite è limitata a 100; regression test in `test/app-flows.test.js:733` («il vecchio frontend richiedeva /api/sales?limit=500»). Verde in `npm test`.
 - [x] #3: focus-trap implementato (handler Tab first/last + `isolateModal`/`managedInert`); coperto da `test/frontend.test.js` ed e2e.
-- [x] #4: scroll-lock ricalcolato dallo `modalStack` in `syncModalState` (gestisce l'annidamento senza contatore); e2e «Back con una modale aperta ripristina inert e scroll».
+- [x] #4: scroll-lock ricalcolato dallo `modalStack` in `syncModalState` (gestisce l'annidamento senza contatore); e2e «Back con una modale aperta» + nuovo test e2e «modali annidate: lo scroll resta bloccato finche' l'ultima modale si chiude» (11/11 verdi).
 - Esito: raggiunto senza modifiche al codice — solo verifica.
 
 ### Fase 4 — Architettura (ratchet, non alzare i gate)

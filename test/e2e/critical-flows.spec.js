@@ -1,4 +1,4 @@
-/* global document */
+/* global document, window */
 const { test, expect } = require("@playwright/test");
 const fs = require("fs");
 const { createHarness } = require("../helpers/app-test-utils");
@@ -189,6 +189,37 @@ test("Back con una modale aperta ripristina inert e scroll della SPA", async ({ 
           .filter(node => !node.closest("[hidden]")).length,
       }));
       expect(state).toEqual({ overflow: "", inertConnected: 0, visibleDialogs: 0 });
+    });
+  } finally {
+    harness.cleanup();
+  }
+});
+
+test("modali annidate: lo scroll resta bloccato finche' l'ultima modale si chiude", async ({ page }) => {
+  const harness = createHarness();
+  try {
+    await harness.withServer(async ({ baseUrl }) => {
+      await page.goto(`${baseUrl}/cassa.html`);
+      await page.waitForLoadState("networkidle");
+
+      // Due modali della cassa aperte una sopra l'altra (stack reale dell'app).
+      await page.evaluate(() => {
+        window.openModal(document.getElementById("openSessionModal"));
+        window.openModal(document.getElementById("movementModal"));
+      });
+      await expect(page.locator("#openSessionModal")).toBeVisible();
+      await expect(page.locator("#movementModal")).toBeVisible();
+      expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+
+      // Chiude la modale superiore: quella inferiore resta aperta e lo scroll resta bloccato.
+      await page.evaluate(() => window.closeModal(document.getElementById("movementModal")));
+      await expect(page.locator("#movementModal")).toBeHidden();
+      expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+
+      // Chiude l'ultima: lo scroll viene ripristinato.
+      await page.evaluate(() => window.closeModal(document.getElementById("openSessionModal")));
+      await expect(page.locator("#openSessionModal")).toBeHidden();
+      expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
     });
   } finally {
     harness.cleanup();
