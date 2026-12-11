@@ -6,7 +6,7 @@
 
 **Ambito:** intero applicativo — frontend, backend, database, backup/restore, sicurezza, test, CI, dipendenze
 
-**Documenti correlati:** [audit-debito-tecnico-2026-07.md](audit-debito-tecnico-2026-07.md) (backlog P0–P2), [analisi-robustezza-2026-07.md](analisi-robustezza-2026-07.md)
+**Documenti correlati:** [audit-debito-tecnico-2026-07.md](../audit-debito-tecnico-2026-07.md) (backlog P0–P2), [analisi-robustezza-2026-07.md](../analisi-robustezza-2026-07.md)
 
 ## Verdetto esecutivo
 

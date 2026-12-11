@@ -8,7 +8,7 @@
 **Commit analizzato:** `6668414` (`main`, "Chiudi i rilievi minori azionabili")
 
 **Baseline precedente:** `4afed5e` — i residui R1–R7 di
-[analisi-post-consolidamento-2026-07.md](../analisi-post-consolidamento-2026-07.md)
+[analisi-post-consolidamento-2026-07.md](analisi-post-consolidamento-2026-07.md)
 
 **Ambito:** frontend, backend, database, sicurezza HTTP, backup/restore, retention, test, CI
 
