@@ -1,0 +1,69 @@
+# Piano di intervento — EventOrder (dicembre 2026)
+
+Piano di riferimento per sistemare e portare avanti il progetto. Aggiornare la sezione
+«Stato» man mano che le fasi chiudono, coerentemente con `docs/audit-debito-tecnico-2026-07.md`.
+
+## Contesto: cosa è già a posto e cosa è aperto
+
+I finding **verificati** del doc di robustezza (luglio 2026) sono in gran parte già
+induriti nel codice attuale (post merge #12). Non vanno rifatti: vanno consolidati con
+test di regressione.
+
+| Finding (luglio 2026) | Severità | Stato attuale |
+|---|---|---|
+| #1 Race backup/restore → 500 | Alta | **Indurito**: `maintenanceMiddleware` blocca tutte le route (503 + Retry-After) in restore; lock tenuto fino al `finally` |
+| #2 Auth: PIN come chiave HMAC + segreto casuale + logout | Alta | **Indurito**: sessione casuale `crypto.randomBytes(32)` + `logoutHandler` |
+| #5 Configurazione SQLite (WAL + busy_timeout) | Media | **Presente**: pragma `busy_timeout` / `journal_mode=WAL` / `synchronous=FULL` in `src/db.js` |
+| #3 Focus trap nelle modali | Media | Parziale: focus iniziale presente in `public/app.js`; verificare il trap completo (Tab) |
+| #4 Modali annidate rompono lo scroll lock | Media | Verificare il contatore di scroll lock |
+| #6 329 KB per navigare (due badge) | Media | Aperto: `/api/sales?limit=500` restituisce tutte le righe di dettaglio |
+| P1.9 Stampante reale | Alta se richiesta | **Differito per decisione prodotto**: stub console in `src/printer.js` |
+
+Backlog audit: P0.1–P0.4 e P1.1–P1.8 chiusi; P1.9 è l'unico item intenzionalmente non
+implementato.
+
+## Fasi
+
+### Fase 0 — Igiene e baseline
+- [x] Decidere il destino di `graphify-out/`: aggiunto a `.gitignore` (output locale del grafo, non committato).
+- [x] Baseline verde: `npm test` 132/132 e `npm run coverage` sopra il gate; numeri in «Baseline».
+
+### Fase 1 — Consolidare i fix già fatti (sicurezza regression, effort basso)
+- [ ] #1: garantire che `test/maintenance.test.js` copra «GET durante restore» e «disconnessione del client».
+- [ ] #2: coperto da `test/auth.test.js`; verificare sessione casuale + logout.
+- [ ] #5: coperto dai test di durability; verificare busy_timeout/WAL.
+- Obiettivo: nessun regression; test che congelano il comportamento già corretto.
+
+### Fase 2 — Decisione prodotto: stampante (P1.9)
+- [ ] Scegliere stampante + protocollo, o formalizzare il mantenimento dello stub.
+- [ ] Aggiornare lo stato dell'audit. Non aggiungere stampa hardware di nascosto (vincolo AGENTS.md).
+
+### Fase 3 — Performance e UX (verificati, media)
+- [ ] #6: ridurre il payload di `/api/sales` (proiezione o endpoint di riepilogo); validare con `EXPLAIN QUERY PLAN` + scale test.
+- [ ] #3/#4: completare focus-trap e contatore scroll-lock nelle modali (tablet/a11y).
+
+### Fase 4 — Architettura (ratchet, non alzare i gate)
+- [ ] Spezzare le community a bassa coesione (`Core Domain Services` 0.059, `SPA App Bootstrap` 0.067) ed estrarre moduli focused dai router già grandi, come richiede AGENTS.md.
+
+### Fase 5 — Documenti e continuità
+- [ ] Aggiornare «Stato» di `audit-debito-tecnico-2026-07.md` e lo stato del doc di robustezza.
+- [ ] Mantenere runbook e note operative.
+
+## Stato
+
+- Fase 0: **completata** (2026-12-11)
+- Fase 1–5: non iniziate
+
+## Regole trasversali (da AGENTS.md)
+
+- Niente monetaria in floating point: centesimi interi con validazione.
+- Test con database temporanei; mai mutare `pos.sqlite`.
+- Non alzare i ratchet di architettura per far stare il nuovo codice: estrarre moduli.
+- Non committare `pos.sqlite`, WAL/SHM, backup, marker di restore/migrazione.
+- La stampa resta lo stub di `src/printer.js` finché non è scelta una stampante.
+
+## Baseline (da compilare dopo Fase 0)
+
+- `npm test`: 132/132 passati, 0 falliti (~5,9 s)
+- `npm run coverage`: 93,82% lines / 79,94% branches / 98,12% functions (gate 90/70/90 soddisfatto)
+- Data baseline: 2026-12-11
