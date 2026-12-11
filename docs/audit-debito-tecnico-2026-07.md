@@ -32,12 +32,13 @@ restano come evidenza storica dei problemi originariamente rilevati.
 
 ### Gate verificati sullo stato corrente
 
-- `npm test`: 132/132 test verdi;
-- `npm run coverage`: 93,78% righe, 79,89% branch, 98,12% funzioni;
-- `npm run test:e2e`: 10/10 flussi verdi dopo la separazione dei controller;
+- `npm test`: 134/134 test verdi, incluse le regressioni del middleware di restore e delle modali annidate;
+- `npm run coverage`: 93,82% righe, 79,94% branch, 98,12% funzioni;
+- `npm run test:e2e`: 11/11 flussi verdi, incluse le modali annidate;
 - `npm run test:scale`: 17/17, inclusi aggregazione su 100.000 vendite e contesa WAL;
 - `npm run test:fault`: 19/19, inclusi migrazioni/restore interrotti, backup preventivo e stampa pendente.
 - `npm run test:restore-drill`: backup, verifica, restore, riavvio e invarianti verdi.
+- Dicembre 2026: consolidati i finding di robustezza #1–#6 con test di regressione, aggiunto l'e2e per modali annidate e bloccati i ratchet di architettura ai conteggi attuali (vedi `docs/piano-intervento-2026-12.md`).
 
 Il solo elemento del backlog originario intenzionalmente non implementato e' P1.9. Non va
 riaperto finche' non viene scelto il prodotto di stampa e definito il relativo protocollo

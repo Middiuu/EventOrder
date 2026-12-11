@@ -49,8 +49,8 @@ implementato.
 - [ ] Follow-up (opzionale, rifattorizzazione più rischiosa): estrarre il sistema di modali/dialogo da `public/app.js` in un modulo focused per spezzare la community `SPA App Bootstrap` (0.067); richiede toccare gli HTML e rileseguire gli e2e.
 
 ### Fase 5 — Documenti e continuità
-- [ ] Aggiornare «Stato» di `audit-debito-tecnico-2026-07.md` e lo stato del doc di robustezza.
-- [ ] Mantenere runbook e note operative.
+- [x] Aggiornato «Stato corrente» di `audit-debito-tecnico-2026-07.md` (gate 134/134, e2e 11/11, nota dicembre 2026) e aggiunto lo stato dei finding #1–#6 in `docs/analisi-robustezza-2026-07.md`.
+- [x] Runbook e note operative invariati (nessuna modifica operativa richiesta).
 
 ## Stato
 
@@ -58,8 +58,8 @@ implementato.
 - Fase 1: **completata** (2026-12-11, branch `codex/piano-fase-1-consolidamento`)
 - Fase 3: **completata** (verifica; nessuna modifica al codice richiesta)
 - Fase 4: **completata** (ratchet bloccato ai valori attuali; split delle community come follow-up)
+- Fase 5: **completata** (doc audit e robustezza aggiornati)
 - Fase 2: non iniziata (decisione prodotto)
-- Fase 5: non iniziata
 
 ## Regole trasversali (da AGENTS.md)
 
