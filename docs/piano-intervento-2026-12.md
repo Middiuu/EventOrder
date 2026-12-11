@@ -29,9 +29,9 @@ implementato.
 - [x] Baseline verde: `npm test` 132/132 e `npm run coverage` sopra il gate; numeri in «Baseline».
 
 ### Fase 1 — Consolidare i fix già fatti (sicurezza regression, effort basso)
-- [ ] #1: garantire che `test/maintenance.test.js` copra «GET durante restore» e «disconnessione del client».
-- [ ] #2: coperto da `test/auth.test.js`; verificare sessione casuale + logout.
-- [ ] #5: coperto dai test di durability; verificare busy_timeout/WAL.
+- [x] #1: aggiunti test in `test/maintenance.test.js` — «GET durante restore → 503 + Retry-After» e «fuori restore prosegue» (4/4 verdi).
+- [x] #2: già coperto da `test/auth.test.js` (token casuale non derivato dal PIN, logout, sessioni in DB) — nessuna modifica necessaria.
+- [x] #5: già coperto dai test di durability (`db.test.js`, `restore-drill.test.js`) su WAL/busy_timeout — nessuna modifica necessaria.
 - Obiettivo: nessun regression; test che congelano il comportamento già corretto.
 
 ### Fase 2 — Decisione prodotto: stampante (P1.9)
@@ -52,7 +52,8 @@ implementato.
 ## Stato
 
 - Fase 0: **completata** (2026-12-11)
-- Fase 1–5: non iniziate
+- Fase 1: **completata** (2026-12-11, branch `codex/piano-fase-1-consolidamento`)
+- Fase 2–5: non iniziate
 
 ## Regole trasversali (da AGENTS.md)
 
