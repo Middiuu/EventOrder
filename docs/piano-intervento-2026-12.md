@@ -39,8 +39,10 @@ implementato.
 - [ ] Aggiornare lo stato dell'audit. Non aggiungere stampa hardware di nascosto (vincolo AGENTS.md).
 
 ### Fase 3 — Performance e UX (verificati, media)
-- [ ] #6: ridurre il payload di `/api/sales` (proiezione o endpoint di riepilogo); validare con `EXPLAIN QUERY PLAN` + scale test.
-- [ ] #3/#4: completare focus-trap e contatore scroll-lock nelle modali (tablet/a11y).
+- [x] #6: già mitigato — i badge usano `/api/shell/summary` (COUNT dal DB) e la tabella vendite è limitata a 100; regression test in `test/app-flows.test.js:733` («il vecchio frontend richiedeva /api/sales?limit=500»). Verde in `npm test`.
+- [x] #3: focus-trap implementato (handler Tab first/last + `isolateModal`/`managedInert`); coperto da `test/frontend.test.js` ed e2e.
+- [x] #4: scroll-lock ricalcolato dallo `modalStack` in `syncModalState` (gestisce l'annidamento senza contatore); e2e «Back con una modale aperta ripristina inert e scroll».
+- Esito: raggiunto senza modifiche al codice — solo verifica.
 
 ### Fase 4 — Architettura (ratchet, non alzare i gate)
 - [ ] Spezzare le community a bassa coesione (`Core Domain Services` 0.059, `SPA App Bootstrap` 0.067) ed estrarre moduli focused dai router già grandi, come richiede AGENTS.md.
@@ -53,7 +55,9 @@ implementato.
 
 - Fase 0: **completata** (2026-12-11)
 - Fase 1: **completata** (2026-12-11, branch `codex/piano-fase-1-consolidamento`)
-- Fase 2–5: non iniziate
+- Fase 3: **completata** (verifica; nessuna modifica al codice richiesta)
+- Fase 2: non iniziata (decisione prodotto)
+- Fase 4–5: non iniziate
 
 ## Regole trasversali (da AGENTS.md)
 
