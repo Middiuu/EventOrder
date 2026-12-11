@@ -22,6 +22,7 @@ Thumbs.db
 # Env
 .env
 backups/
+graphify-out/
 
 # Claude Code (impostazioni locali/macchina)
 .claude/settings.local.json

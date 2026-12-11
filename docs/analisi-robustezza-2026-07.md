@@ -32,6 +32,11 @@ I punti deboli **non sono diffusi**: sono quattro problemi circoscritti, di cui 
 produce un errore 500 su un'operazione di sicurezza dei dati. Il resto sono irrigidimenti
 e un paio di lacune di prodotto.
 
+**Stato (dicembre 2026):** i sei finding `VERIFICATO` (#1–#6) sono stati induriti e
+consolidati con test di regressione; il ratchet di architettura è bloccato ai conteggi
+attuali e l'e2e per modali annidate è aggiunto. Vedi `docs/piano-intervento-2026-12.md`.
+P1.9 (stampante) resta l'unico item differito per decisione prodotto.
+
 ---
 
 ## 1. Race condition backup/restore → 500 · VERIFICATO
