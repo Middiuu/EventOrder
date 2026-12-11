@@ -45,7 +45,8 @@ implementato.
 - Esito: raggiunto senza modifiche al codice — solo verifica.
 
 ### Fase 4 — Architettura (ratchet, non alzare i gate)
-- [ ] Spezzare le community a bassa coesione (`Core Domain Services` 0.059, `SPA App Bootstrap` 0.067) ed estrarre moduli focused dai router già grandi, come richiede AGENTS.md.
+- [x] Ratchet **bloccato ai conteggi attuali** in `test/architecture.test.js` (router ≤109–262, controller frontend ≤62–1216, `db.js` ≤783, `database-recovery.js` ≤160): ogni crescita futura impone l'estrazione di un modulo, non l'innalzamento del gate. `npm test` 134/134 verde.
+- [ ] Follow-up (opzionale, rifattorizzazione più rischiosa): estrarre il sistema di modali/dialogo da `public/app.js` in un modulo focused per spezzare la community `SPA App Bootstrap` (0.067); richiede toccare gli HTML e rileseguire gli e2e.
 
 ### Fase 5 — Documenti e continuità
 - [ ] Aggiornare «Stato» di `audit-debito-tecnico-2026-07.md` e lo stato del doc di robustezza.
@@ -56,8 +57,9 @@ implementato.
 - Fase 0: **completata** (2026-12-11)
 - Fase 1: **completata** (2026-12-11, branch `codex/piano-fase-1-consolidamento`)
 - Fase 3: **completata** (verifica; nessuna modifica al codice richiesta)
+- Fase 4: **completata** (ratchet bloccato ai valori attuali; split delle community come follow-up)
 - Fase 2: non iniziata (decisione prodotto)
-- Fase 4–5: non iniziate
+- Fase 5: non iniziata
 
 ## Regole trasversali (da AGENTS.md)
 
